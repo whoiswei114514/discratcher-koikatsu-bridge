@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify GPL-3.0-or-later license, SPDX headers, and path hygiene
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'LICENSE') -or (Get-Item 'LICENSE').Length -eq 0) { throw 'Missing LICENSE' }
+          if (-not ((Get-Content 'LICENSE' -Raw) -match 'GNU GENERAL PUBLIC LICENSE')) { throw 'Unexpected LICENSE text' }
+          foreach ($f in @('src/DiscratcherKoikatsuBridge.cs', 'build.ps1')) {
+              $txt = Get-Content $f -Raw
+              if (-not ($txt -match 'SPDX-License-Identifier: GPL-3\.0-or-later')) {
+                  throw "Missing GPL-3.0-or-later SPDX header in $f"
+              }
+              if ($txt -match '[DE]:\\' -or $txt -match 'C:\\Users\\') {
+                  throw "Found hardcoded local drive path in $f"
+              }
+          }
+
+      - name: Validate PowerShell build script AST syntax
+        shell: pwsh
+        run: |
+          $errors = $null
+          $tokens = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path 'build.ps1').Path,
+              [ref]$tokens,
+              [ref]$errors
+          )
+          if ($errors -and $errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.ToString() }
+              exit 1
+          }
+          Write-Output 'PWSH_AST_OK'
