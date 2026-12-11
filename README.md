@@ -30,14 +30,16 @@ BepInEx 5 plugin (strict C# 5 syntax compiled cleanly with Windows `.NET Framewo
 
 ## 安裝方式 / Installation
 
-### 方式 A：從 GitHub Releases 安裝（推薦）
-1. 確認遊戲目錄已安裝 **BepInEx 5.x**（具有 `BepInEx\core\BepInEx.dll`）。
-2. 前往 [Releases](https://github.com/whoiswei114514/discratcher-koikatsu-bridge/releases) 下載 `DiscratcherKoikatsuBridge.dll`。
-3. 複製至 `<遊戲目錄>\BepInEx\plugins\DiscratcherBridge\DiscratcherKoikatsuBridge.dll`。
-4. 啟動 `CharaStudio.exe` 或 `KoikatsuSunshine.exe`，進入場景後按 **`F10`** 呼叫 Discratcher 橋接面板。
+### 方式 A：在 Discratcher 外掛管理器中一鍵安裝（推薦）
+1. 在 Discratcher 的 **設定 > 外部外掛程式** 中貼入 `whoiswei114514/discratcher-koikatsu-bridge`（或本倉庫 GitHub URL／Release `.zip`），點擊 **安裝**（或在離線環境點擊 **安裝 ZIP…**）。
+2. 在外掛卡片內指定包含 BepInEx 5 的遊戲目錄（如未自動偵測到），點擊 **編譯並安裝 BepInEx 外掛程式**，Discratcher 會呼叫 Windows `.NET Framework csc.exe` 將原始碼編譯為 `BepInEx\plugins\DiscratcherBridge\DiscratcherKoikatsuBridge.dll`。
+3. 可直接在卡片內點擊 **啟動 CharaStudio** 或 **啟動遊戲本體**，進入場景後按 **`F10`** 開啟浮動視窗使用。
 
-### 方式 B：透過 Discratcher 設定頁一鍵編譯安裝
-在 Discratcher（`feat/blender-mcp-suite` 版本）的「設定 > Koikatsu Sunshine 聯動」卡片中選取遊戲目錄，點擊 **編譯並安裝 BepInEx 外掛**，軟體會自動呼叫 Windows 內建的 `.NET Framework csc.exe` 將外掛原始碼編譯進遊戲的 `BepInEx\plugins\DiscratcherBridge\` 目錄，並提供一鍵啟動 Studio／遊戲按鈕。
+### 方式 B：從 GitHub Releases 手動安裝至遊戲目錄
+1. 確認遊戲目錄已安裝 **BepInEx 5.x**（具有 `BepInEx\core\BepInEx.dll`）。
+2. 前往 [Releases](https://github.com/whoiswei114514/discratcher-koikatsu-bridge/releases) 下載最新版本（如 `discratcher-koikatsu-bridge-v1.1.0.zip` 或 `DiscratcherKoikatsuBridge.dll`）。
+3. 複製 `.dll` 至 `<遊戲目錄>\BepInEx\plugins\DiscratcherBridge\DiscratcherKoikatsuBridge.dll`。
+4. 啟動 `CharaStudio.exe` 或 `KoikatsuSunshine.exe`，進入場景後按 **`F10`** 呼叫 Discratcher 橋接面板。
 
 ### 方式 C：手動從原始碼編譯
 ```powershell

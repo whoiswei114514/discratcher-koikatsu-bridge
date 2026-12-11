@@ -18,7 +18,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if (-not (Test-Path 'LICENSE') -or (Get-Item 'LICENSE').Length -eq 0) { throw 'Missing LICENSE' }
           if (-not ((Get-Content 'LICENSE' -Raw) -match 'GNU GENERAL PUBLIC LICENSE')) { throw 'Unexpected LICENSE text' }
-          foreach ($f in @('src/DiscratcherKoikatsuBridge.cs', 'build.ps1')) {
+          foreach ($f in @('src/DiscratcherKoikatsuBridge.cs', 'build.ps1', 'plugin.ps1')) {
               $txt = Get-Content $f -Raw
               if (-not ($txt -match 'SPDX-License-Identifier: GPL-3\.0-or-later')) {
                   throw "Missing GPL-3.0-or-later SPDX header in $f"
@@ -28,18 +28,62 @@ jobs:
               }
           }
 
-      - name: Validate PowerShell build script AST syntax
+      - name: Validate PowerShell script AST syntax
         shell: pwsh
         run: |
-          $errors = $null
-          $tokens = $null
-          [void][System.Management.Automation.Language.Parser]::ParseFile(
-              (Resolve-Path 'build.ps1').Path,
-              [ref]$tokens,
-              [ref]$errors
-          )
-          if ($errors -and $errors.Count -gt 0) {
-              $errors | ForEach-Object { Write-Error $_.ToString() }
-              exit 1
+          $ErrorActionPreference = 'Stop'
+          foreach ($f in @('build.ps1', 'plugin.ps1')) {
+              $errors = $null
+              $tokens = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile(
+                  (Resolve-Path $f).Path,
+                  [ref]$tokens,
+                  [ref]$errors
+              )
+              if ($errors -and $errors.Count -gt 0) {
+                  $errors | ForEach-Object { Write-Error $_.ToString() }
+                  exit 1
+              }
           }
           Write-Output 'PWSH_AST_OK'
+
+      - name: Validate discratcher-plugin.json Schema v1 manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("discratcher-plugin.json", "r", encoding="utf-8") as f:
+              m = json.load(f)
+          assert m["apiVersion"] == 1
+          assert m["id"] == "discratcher-koikatsu-bridge"
+          assert m["version"] == "1.1.0"
+          assert m["license"] == "GPL-3.0-or-later"
+          assert "windows" in m["platforms"]
+          assert "status" in m["actions"]
+          assert "installHostAddon" in m["actions"]
+          assert "uninstallHostAddon" in m["actions"]
+          assert {a["id"] for a in m["actions"]["launch"]} == {"studio", "game"}
+          print("MANIFEST_OK", m["id"], m["version"])
+          PY
+
+      - name: Verify release zip packaging structure
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          os.makedirs("dist", exist_ok=True)
+          out_zip = os.path.join("dist", "discratcher-koikatsu-bridge-v1.1.0.zip")
+          files = [
+              "discratcher-plugin.json",
+              "plugin.ps1",
+              "build.ps1",
+              "src/DiscratcherKoikatsuBridge.cs",
+              "LICENSE",
+              "README.md",
+          ]
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for path in files:
+                  zf.write(path, path)
+          with zipfile.ZipFile(out_zip, "r") as zf:
+              names = set(zf.namelist())
+              assert set(files) == names, f"Unexpected zip contents: {names}"
+          print("ZIP_PACK_OK", sorted(names))
+          PY

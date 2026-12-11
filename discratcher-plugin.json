@@ -1,0 +1,63 @@
+{
+  "apiVersion": 1,
+  "id": "discratcher-koikatsu-bridge",
+  "name": "Koikatsu Sunshine / CharaStudio Bridge",
+  "nameZh": "恋活 Sunshine / CharaStudio 实时联动插件",
+  "version": "1.1.0",
+  "license": "GPL-3.0-or-later",
+  "author": "whoiswei114514",
+  "repository": "https://github.com/whoiswei114514/discratcher-koikatsu-bridge",
+  "description": "BepInEx 5 bridge plugin for Koikatsu Sunshine & CharaStudio supporting 3D textured GLB export, transparent captures, frame sequences, and live workspace sync.",
+  "descriptionZh": "Koikatsu Sunshine 与 CharaStudio 的 BepInEx 5 联动插件，支持带贴图 3D GLB 导出、双背景去背截图、动画序列及实时工作区同步。",
+  "platforms": ["windows"],
+  "capabilities": ["3dModel", "picture", "animation", "liveSync"],
+  "hostApp": {
+    "label": "Koikatsu / CharaStudio Folder",
+    "labelZh": "Koikatsu / CharaStudio 游戏目录",
+    "pathKind": "directory",
+    "detect": {
+      "windows": [
+        "%ProgramFiles(x86)%/Steam/steamapps/common/Koikatsu*",
+        "%ProgramFiles%/Steam/steamapps/common/Koikatsu*",
+        "%ProgramFiles%/Illusion/Koikatsu*"
+      ]
+    }
+  },
+  "actions": {
+    "status": {
+      "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "status"]
+    },
+    "installHostAddon": {
+      "label": "Build & Install BepInEx Plugin",
+      "labelZh": "编译并安装 BepInEx 插件",
+      "command": {
+        "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "install"]
+      }
+    },
+    "uninstallHostAddon": {
+      "label": "Remove BepInEx Plugin",
+      "labelZh": "卸载 BepInEx 插件",
+      "command": {
+        "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "uninstall"]
+      }
+    },
+    "launch": [
+      {
+        "id": "studio",
+        "label": "Launch CharaStudio",
+        "labelZh": "启动 CharaStudio",
+        "command": {
+          "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "launch"]
+        }
+      },
+      {
+        "id": "game",
+        "label": "Launch Game",
+        "labelZh": "启动游戏本体",
+        "command": {
+          "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "launch"]
+        }
+      }
+    ]
+  }
+}
