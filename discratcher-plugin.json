@@ -4,7 +4,7 @@
   "name": "Koikatsu Sunshine / CharaStudio Bridge",
   "nameZh": "恋活 Sunshine / CharaStudio 实时联动插件",
   "version": "1.1.0",
-  "license": "GPL-3.0-or-later",
+  "license": "LicenseRef-GPLv3-NC-1.0",
   "author": "whoiswei114514",
   "repository": "https://github.com/whoiswei114514/discratcher-koikatsu-bridge",
   "description": "BepInEx 5 bridge plugin for Koikatsu Sunshine & CharaStudio supporting 3D textured GLB export, transparent captures, frame sequences, and live workspace sync.",

@@ -12,16 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify GPL-3.0-or-later license, SPDX headers, and path hygiene
+      - name: Verify GPLv3-NC-1.0 license, SPDX headers, and path hygiene
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           if (-not (Test-Path 'LICENSE') -or (Get-Item 'LICENSE').Length -eq 0) { throw 'Missing LICENSE' }
+          if (-not ((Get-Content 'LICENSE' -Raw) -match 'NO CLAUDE EXCLUSION')) { throw 'Missing NO CLAUDE EXCLUSION in LICENSE' }
           if (-not ((Get-Content 'LICENSE' -Raw) -match 'GNU GENERAL PUBLIC LICENSE')) { throw 'Unexpected LICENSE text' }
           foreach ($f in @('src/DiscratcherKoikatsuBridge.cs', 'build.ps1', 'plugin.ps1')) {
               $txt = Get-Content $f -Raw
-              if (-not ($txt -match 'SPDX-License-Identifier: GPL-3\.0-or-later')) {
-                  throw "Missing GPL-3.0-or-later SPDX header in $f"
+              if (-not ($txt -match 'SPDX-License-Identifier: LicenseRef-GPLv3-NC-1\.0')) {
+                  throw "Missing LicenseRef-GPLv3-NC-1.0 SPDX header in $f"
               }
               if ($txt -match '[DE]:\\' -or $txt -match 'C:\\Users\\') {
                   throw "Found hardcoded local drive path in $f"
@@ -56,7 +57,7 @@ jobs:
           assert m["apiVersion"] == 1
           assert m["id"] == "discratcher-koikatsu-bridge"
           assert m["version"] == "1.1.0"
-          assert m["license"] == "GPL-3.0-or-later"
+          assert m["license"] == "LicenseRef-GPLv3-NC-1.0"
           assert "windows" in m["platforms"]
           assert "status" in m["actions"]
           assert "installHostAddon" in m["actions"]

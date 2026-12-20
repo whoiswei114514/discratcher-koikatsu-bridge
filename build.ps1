@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-GPLv3-NC-1.0
 # Build DiscratcherKoikatsuBridge.dll from source against a local BepInEx 5 Koikatsu installation.
 [CmdletBinding()]
 param(

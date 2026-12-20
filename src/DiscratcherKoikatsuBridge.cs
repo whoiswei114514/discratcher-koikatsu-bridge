@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-GPLv3-NC-1.0
 // Discratcher Koikatsu Bridge — BepInEx 5 plugin (strict C# 5 syntax for Framework64 csc.exe).
 // Supports 3D textured GLB export + rigid motion, transparent dual-BG RGBA PNG capture,
 // Timeline/Animator/Turntable multi-frame sequences, and real-time Live Workspace Sync.
