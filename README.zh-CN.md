@@ -60,6 +60,10 @@
 
 ---
 
+## MCP 自声明
+
+本插件遵循 [Discratcher PLUGIN_SPEC](https://github.com/whoiswei114514/Discratcher/blob/main/docs/PLUGIN_SPEC.zh-CN.md)，在 `discratcher-plugin.json` 中自声明 `koikatsu_launch_studio`、`koikatsu_launch_game` 与 `discratcher://plugin/discratcher-koikatsu-bridge/guide`，供 `discratcher-mcp-plugin` 零合并自动发现。
+
 ## 开源许可
 
 本插件依循上游 [`POPCORNBOOM/Discratcher`](https://github.com/POPCORNBOOM/Discratcher) 的强传染性开源条款，采用 **GNU General Public License v3.0 or later（`GPL-3.0-or-later`）** 开源（同时兼容 BepInEx 5 的 `LGPL-2.1` 许可）。详见 [LICENSE](./LICENSE)。

@@ -60,6 +60,10 @@ Single-file C# 5 BepInEx 5 plugin & [Schema v1](https://github.com/whoiswei11451
 
 ---
 
+## MCP Self-Declaration
+
+This plugin self-declares `koikatsu_launch_studio`, `koikatsu_launch_game`, and `discratcher://plugin/discratcher-koikatsu-bridge/guide` inside `discratcher-plugin.json` per [Discratcher PLUGIN_SPEC](https://github.com/whoiswei114514/Discratcher/blob/main/docs/PLUGIN_SPEC.md#d-mcp-declarative-mcp-support--zero-merge-extension-contract).
+
 ## License
 
 In accordance with upstream [`POPCORNBOOM/Discratcher`](https://github.com/POPCORNBOOM/Discratcher), this project is licensed under **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** (compatible with BepInEx 5's `LGPL-2.1`). See [LICENSE](./LICENSE).

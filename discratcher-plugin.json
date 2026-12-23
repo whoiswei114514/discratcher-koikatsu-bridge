@@ -3,7 +3,7 @@
   "id": "discratcher-koikatsu-bridge",
   "name": "Koikatsu Sunshine / CharaStudio Bridge",
   "nameZh": "恋活 Sunshine / CharaStudio 实时联动插件",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "LicenseRef-GPLv3-NC-1.0",
   "author": "whoiswei114514",
   "repository": "https://github.com/whoiswei114514/discratcher-koikatsu-bridge",
@@ -56,6 +56,38 @@
         "labelZh": "启动游戏本体",
         "command": {
           "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "launch"]
+        }
+      }
+    ]
+  },
+  "mcp": {
+    "tools": [
+      {
+        "name": "koikatsu_launch_studio",
+        "description": "Launch CharaStudio with the Discratcher BepInEx 5 bridge.",
+        "inputSchema": { "type": "object", "properties": {} },
+        "dispatch": { "kind": "pluginLaunch", "target": "studio" }
+      },
+      {
+        "name": "koikatsu_launch_game",
+        "description": "Launch Koikatsu Sunshine with the Discratcher BepInEx 5 bridge.",
+        "inputSchema": { "type": "object", "properties": {} },
+        "dispatch": { "kind": "pluginLaunch", "target": "game" }
+      }
+    ],
+    "resources": [
+      {
+        "uri": "discratcher://plugin/discratcher-koikatsu-bridge/guide",
+        "name": "Koikatsu Bridge Workflow Guide",
+        "description": "Overview of Koikatsu Sunshine / CharaStudio BepInEx 5 export and live sync.",
+        "mimeType": "application/json",
+        "source": {
+          "kind": "inline",
+          "data": {
+            "toggleHotkey": "F10",
+            "sourceKeyPrefix": "koikatsu:live:",
+            "features": ["texturedGlbExport", "dualBgRgbaCapture", "frameSequence", "liveSync"]
+          }
         }
       }
     ]
